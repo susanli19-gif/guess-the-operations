@@ -1,0 +1,14 @@
+{
+  "name": "guess-the-operation-api",
+  "version": "1.0.0",
+  "description": "The official application program interface for the Guess The Operation game.",
+  "main": "index.js",
+  "scripts": {
+    "test": "echo \"Error: no test specified\" && exit 1"
+  },
+  "author": "Susan Li and Daniel Simpson",
+  "license": "ISC",
+  "dependencies": {
+    "express": "^5.1.0"
+  }
+}
