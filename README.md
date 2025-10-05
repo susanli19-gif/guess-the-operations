@@ -8,7 +8,7 @@ Features
 - Easily extendable for daily puzzles and leaderboard.
 
 Teck Stack
-- Frontend: React, CSS
+- Frontend: React, Next.js, JSX/HTML, CSS
 - Backend: Node.js, Express
 - Development Tools: npm, Node.js runtime
 - Communication: REST API (frontend ↔ backend)
