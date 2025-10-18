@@ -1,6 +1,9 @@
 "use client";
 import { useState } from "react";
 import { useRouter } from "next/navigation";
+import { Fredoka } from "next/font/google";
+
+const fredoka = Fredoka({subsets:["latin"], weight:"700"});
 
 export default function LoginPage() {
   const router = useRouter();
@@ -16,21 +19,30 @@ export default function LoginPage() {
     }
   
     try {
-      const res = await fetch("/api/login", {
-        method: "POST",
-        headers: { "Content-Type": "application/json" },
-        body: JSON.stringify({ username, password }),
-      });
-      const data = await res.json();
-  
+      // Fetch all users from JSON Server
+      const res = await fetch("http://localhost:3001/users");
       if (!res.ok) {
-        setError(data.error || "Login failed");
+        setError("Failed to fetch users from database.");
+        return;
+      }
+      const users = await res.json();
+  
+      // Check if username and password match
+      const user = users.find(
+        (u: { username: string; password: string }) =>
+          u.username === username && u.password === password
+      );
+  
+      if (!user) {
+        setError("Invalid username or password.");
         return;
       }
   
+      // Successful login
       localStorage.setItem("user", username);
       router.push("/game");
-    } catch {
+    } catch (err) {
+      console.error(err);
       setError("Something went wrong. Try again.");
     }
   };
@@ -43,6 +55,11 @@ export default function LoginPage() {
         fontFamily: "'Poppins', sans-serif",
       }}
     >
+    <h1
+        className={`${fredoka.className} text-5xl md:text-6xl font-extrabold text-white drop-shadow-lg mb-32 animate-bounce`}
+      >
+        Welcome to Guess The Operations!
+      </h1>
       <div className="bg-white/90 rounded-3xl p-10 shadow-xl max-w-md w-full">
         <h1 className="text-4xl font-extrabold text-orange-600 mb-6 drop-shadow-sm">
           Login
@@ -86,6 +103,14 @@ export default function LoginPage() {
             </a>
             .
           </p>
+          <p className="mt-5 text-gray-700 text-sm">
+            <a
+                href="/game"
+                className="inline-block bg-orange-600 text-white px-4 py-2 rounded-full text-sm font-semibold shadow hover:bg-orange-700 active:bg-orange-800 transition"
+            >
+                Play a quick game
+            </a>
+            </p>
         </form>
       </div>
     </main>

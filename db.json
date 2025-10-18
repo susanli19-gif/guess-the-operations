@@ -1,0 +1,10 @@
+{
+    "users": [
+      { "id": 1, "username": "sli4", "password": "1234" },
+      { "id": 2, "username": "susan123", "password": "wasd" }
+    ],
+    "scores": [
+      { "id": 1, "username": "sli4", "score": 2 },
+      { "id": 2, "username": "susan123", "score": 3 }
+    ]
+  }
