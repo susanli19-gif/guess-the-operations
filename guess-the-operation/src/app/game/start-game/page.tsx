@@ -2,6 +2,7 @@
 import { DragEvent, useEffect, useState } from "react";
 import { useRouter } from "next/navigation";
 import { generateLevel } from "@/lib/problemService";
+import { calculateScoreGain } from "@/lib/scoreService";
 
 export default function GamePage() {
   const router = useRouter();
@@ -13,6 +14,7 @@ export default function GamePage() {
   );
   const [message, setMessage] = useState("");
   const [score, setScore] = useState(0);
+  const [lastTimeLeft, setLastTimeLeft] = useState(timeLeft);
 
 //   useEffect(() => {
 //     const user = localStorage.getItem("user");
@@ -68,17 +70,23 @@ export default function GamePage() {
     }
 
     if (userResult === problem.target) {
-      setMessage("✅ Correct!");
-      setScore((s) => s + 1);
+      const timeTaken = lastTimeLeft - timeLeft;
+
+      const gained = calculateScoreGain(problem.difficultyScore, timeTaken);
+
+      setMessage(`✅ Correct! +${gained} pts`);
+      setScore(s => s + gained);
+
       setTimeout(() => {
         const nextLevel = level + 1;
+        const nextProblem = generateLevel(nextLevel);
+
         setLevel(nextLevel);
-        setProblem(generateLevel(nextLevel));
+        setProblem(nextProblem);
         setSelectedOps([]);
+        setLastTimeLeft(timeLeft);
         setMessage("");
       }, 1000);
-    } else {
-      setMessage("❌ Incorrect");
     }
   };
 

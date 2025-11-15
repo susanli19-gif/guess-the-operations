@@ -1,4 +1,5 @@
 const { generateQuestion, generateLevel } = require("../src/lib/problemService");
+const { calculateScoreGain } = require("../src/lib/scoreService");
 
 //ts-node tests/testGenerate.ts
 function evalWithPEMDAS(vars: number[], ops: ("+" | "-" | "*" | "/")[]) {
@@ -79,3 +80,27 @@ function printLevels() {
 }
 
 printLevels()
+
+function printLevelScoreTable() {
+  const times = [1, 5, 10, 15, 20];
+
+  console.log("\n=== Score Table by Level (1–20) ===\n");
+
+  for (let level = 1; level <= 30; level+=2) {
+    const problem = generateLevel(level);
+    const diff = problem.difficultyScore;
+
+    console.log(`Level ${level}  (difficulty=${diff.toFixed(2)})`);
+    console.log("Time(s) | Score");
+    console.log("----------------");
+
+    for (const t of times) {
+      const score = calculateScoreGain(diff, t);
+      console.log(`${t.toString().padEnd(7)} | ${score}`);
+    }
+
+    console.log("\n");
+  }
+}
+
+printLevelScoreTable();

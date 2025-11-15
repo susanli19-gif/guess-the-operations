@@ -1,8 +1,9 @@
-// src/lib/generateQuestion.ts
+// src/lib/problemService.ts
 export type Question = {
   vars: number[];                     // [v1, v2, v3, ...]
   ops: ("+" | "-" | "*" | "/")[];     // [op1, op2, ...] length = vars.length - 1
   target: number;                     // final result
+  difficultyScore: number;
 };
 
 function randInt(min: number, max: number): number {
@@ -87,16 +88,26 @@ function generateQuestion(
       vars,
       ops,
       target: value,
+      difficultyScore: -1,
     };
   }
 }
 
-export function generateLevel(level: number): Question{
+export function generateLevel(level: number): Question {
     let max_input = 9 + (level/2) | 0;
     let max_target = 9 + (level/2) | 0;
-    let num_vars = 1 + Math.log(level + 2) / Math.log(2.2)
+    let num_vars = (1 + Math.log(level + 2) / Math.log(2.2)) | 0;
 
-    let problem = generateQuestion(max_input, max_target, num_vars)
+    const problem = generateQuestion(max_input, max_target, num_vars);
 
-    return problem
+    const varExp = Math.pow(5, num_vars - 2);
+    const rangeLinear = 0.25 * ((max_input - 9) + (max_target - 9));
+    const difficultyScore = varExp + rangeLinear;
+
+    return {
+        ...problem,
+        difficultyScore
+    };
 }
+
+
