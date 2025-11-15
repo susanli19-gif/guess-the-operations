@@ -20,3 +20,7 @@ Installation
 License
 - MIT license
 
+
+# To Run
+npm run dev
+npx json-server --watch db.json --port 3001

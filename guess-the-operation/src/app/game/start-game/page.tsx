@@ -1,38 +1,15 @@
 "use client";
 import { DragEvent, useEffect, useState } from "react";
 import { useRouter } from "next/navigation";
-
-// Helper to generate a random integer between min and max
-const randInt = (min: number, max: number) => Math.floor(Math.random() * (max - min + 1)) + min;
-
-// Try to generate a solvable expression
-function generateProblem(numCount: number) {
-  const nums = Array.from({ length: numCount }, () => randInt(1, 9));
-  const ops = ["+", "-", "*", "/"];
-
-  // Try random ops until one produces an integer result between 0–100
-  for (let attempt = 0; attempt < 500; attempt++) {
-    const chosenOps = Array.from({ length: numCount - 1 }, () => ops[randInt(0, 3)]);
-    const expr = nums.map((n, i) => (i < chosenOps.length ? n + chosenOps[i] : n)).join("");
-    try {
-      const res = eval(expr);
-      if (Number.isFinite(res) && Math.round(res) === res && res >= 0 && res <= 100) {
-        return { nums, result: res };
-      }
-    } catch {}
-  }
-
-  // fallback in rare case we didn't find a good combo
-  return { nums: [2, 3], result: 6 };
-}
+import { generateLevel } from "@/lib/problemService";
 
 export default function GamePage() {
   const router = useRouter();
   const [timeLeft, setTimeLeft] = useState(180); // 3 minutes
-  const [level, setLevel] = useState(2); // starts with 2 numbers (1 operation)
-  const [problem, setProblem] = useState(() => generateProblem(2));
+  const [level, setLevel] = useState(1);
+  const [problem, setProblem] = useState(() => generateLevel(1));
   const [selectedOps, setSelectedOps] = useState<string[]>(
-    Array(problem.nums.length - 1).fill("")
+    Array(problem.vars.length - 1).fill("")
   );
   const [message, setMessage] = useState("");
   const [score, setScore] = useState(0);
@@ -71,12 +48,17 @@ export default function GamePage() {
   const handleDragOver = (e: { preventDefault: () => any; }) => e.preventDefault();
 
   const handleSubmit = () => {
-    if (selectedOps.length !== problem.nums.length - 1 || selectedOps.includes("")) {
+    if (selectedOps.length !== problem.vars.length - 1 || selectedOps.includes("")) {
         setMessage("Please fill in all operations ❗");
         return;
       }
 
-    const expr = problem.nums.map((n, i) => (i < selectedOps.length ? n + selectedOps[i] : n)).join("");
+    let expr = problem.vars.map((n, i) => (i < selectedOps.length ? n + selectedOps[i] : n)).join("");
+
+    expr = expr
+      .replace(/×|x/g, "*")
+      .replace(/÷/g, "/");
+
     let userResult;
     try {
       userResult = eval(expr);
@@ -85,13 +67,13 @@ export default function GamePage() {
       return;
     }
 
-    if (userResult === problem.result) {
+    if (userResult === problem.target) {
       setMessage("✅ Correct!");
       setScore((s) => s + 1);
       setTimeout(() => {
         const nextLevel = level + 1;
         setLevel(nextLevel);
-        setProblem(generateProblem(nextLevel));
+        setProblem(generateLevel(nextLevel));
         setSelectedOps([]);
         setMessage("");
       }, 1000);
@@ -102,7 +84,7 @@ export default function GamePage() {
 
   const handleRestart = () => {
     setLevel(2);
-    setProblem(generateProblem(2));
+    setProblem(generateLevel(2));
     setSelectedOps([]);
     setScore(0);
     setMessage("");
@@ -141,10 +123,10 @@ export default function GamePage() {
 
       {/* Problem display */}
       <div className="flex items-center gap-3 text-5xl mb-10">
-        {problem.nums.map((num, i) => (
+        {problem.vars.map((num, i) => (
           <div key={i} className="flex items-center gap-3">
             <span>{num}</span>
-            {i < problem.nums.length - 1 && (
+            {i < problem.vars.length - 1 && (
               <div
                 className="w-16 h-16 border-4 border-dashed border-white rounded-lg flex items-center justify-center text-3xl"
                 onDrop={handleDrop(i)}
@@ -155,12 +137,12 @@ export default function GamePage() {
             )}
           </div>
         ))}
-        <span>= {problem.result}</span>
+        <span>= {problem.target}</span>
       </div>
 
       {/* Operation choices */}
       <div className="flex gap-6 mb-8">
-        {["+", "-", "*", "/"].map((op) => (
+        {["+", "-", "x", "÷"].map((op) => (
           <div
             key={op}
             draggable
