@@ -48,7 +48,7 @@ export default function CreateAccountPage() {
         fadeIn ? "opacity-100" : "opacity-0"
       }`}
       style={{
-        background: "linear-gradient(135deg, #667eea 0%, #764ba2 25%, #f093fb 50%, #4facfe 75%, #00f2fe 100%)",
+        background: "linear-gradient(135deg, #ffb347 0%, #ffcc33 50%, #ffd700 100%)",
         backgroundSize: "400% 400%",
         animation: "gradient 15s ease infinite",
         fontFamily: "'Poppins', sans-serif",
@@ -65,21 +65,21 @@ export default function CreateAccountPage() {
       <div className="w-full max-w-md px-4">
         {/* Title */}
         <div className="mb-8">
-          <h1 className="text-5xl md:text-6xl font-extrabold text-white drop-shadow-2xl mb-4 flex items-center justify-center gap-3">
-            <FaUserPlus className="text-yellow-300 animate-pulse" />
-            <span className="bg-clip-text text-transparent bg-gradient-to-r from-yellow-200 via-white to-yellow-200">
+          <h1 className="text-5xl md:text-6xl font-extrabold text-orange-900 drop-shadow-2xl mb-4 flex items-center justify-center gap-3" style={{ fontFamily: "var(--font-fredoka), sans-serif" }}>
+            <FaUserPlus className="text-orange-800 animate-pulse" />
+            <span className="bg-clip-text text-transparent bg-gradient-to-r from-orange-900 via-orange-800 to-orange-900">
               Join The Game
             </span>
-            <FaStar className="text-yellow-300 animate-spin" style={{ animationDuration: "3s" }} />
+            <FaStar className="text-orange-800 animate-spin" style={{ animationDuration: "3s" }} />
           </h1>
-          <p className="text-white/90 text-lg font-semibold">Create your account and start competing!</p>
+          <p className="text-orange-900 text-lg font-semibold drop-shadow-lg">Create your account and start competing!</p>
         </div>
 
         {/* Register Card */}
         <div className="bg-white/95 backdrop-blur-md rounded-3xl p-8 shadow-2xl border-4 border-white/50 transform hover:scale-105 transition-all duration-300">
           <div className="flex items-center justify-center gap-3 mb-6">
-            <FaUserPlus className="text-purple-600 text-3xl" />
-            <h2 className="text-4xl font-extrabold bg-gradient-to-r from-purple-600 to-pink-600 bg-clip-text text-transparent">
+            <FaUserPlus className="text-orange-600 text-3xl" />
+            <h2 className="text-4xl font-extrabold bg-gradient-to-r from-orange-600 to-yellow-500 bg-clip-text text-transparent">
               Create Account
             </h2>
           </div>
@@ -96,7 +96,7 @@ export default function CreateAccountPage() {
                 placeholder="Username"
                 value={username}
                 onChange={(e) => { setUsername(e.target.value); setError(""); }}
-                className="w-full pl-12 pr-4 py-4 text-lg rounded-xl border-2 border-gray-300 focus:outline-none focus:border-purple-500 focus:ring-2 focus:ring-purple-300 transition-all bg-white/90"
+                className="w-full pl-12 pr-4 py-4 text-lg rounded-xl border-2 border-gray-300 focus:outline-none focus:border-orange-500 focus:ring-2 focus:ring-orange-300 transition-all bg-white/90"
               />
             </div>
             
@@ -107,7 +107,7 @@ export default function CreateAccountPage() {
                 placeholder="Password"
                 value={password}
                 onChange={(e) => { setPassword(e.target.value); setError(""); }}
-                className="w-full pl-12 pr-4 py-4 text-lg rounded-xl border-2 border-gray-300 focus:outline-none focus:border-purple-500 focus:ring-2 focus:ring-purple-300 transition-all bg-white/90"
+                className="w-full pl-12 pr-4 py-4 text-lg rounded-xl border-2 border-gray-300 focus:outline-none focus:border-orange-500 focus:ring-2 focus:ring-orange-300 transition-all bg-white/90"
               />
             </div>
             
@@ -119,7 +119,7 @@ export default function CreateAccountPage() {
             
             <button
               type="submit"
-              className="w-full px-6 py-4 text-lg font-bold text-white bg-gradient-to-r from-purple-600 via-pink-600 to-orange-500 rounded-full shadow-lg transform hover:scale-105 hover:shadow-xl transition-all duration-200 flex items-center justify-center gap-2"
+              className="w-full px-6 py-4 text-lg font-bold text-white bg-gradient-to-r from-orange-600 to-yellow-500 rounded-full shadow-lg transform hover:scale-105 hover:shadow-xl transition-all duration-200 flex items-center justify-center gap-2"
             >
               <FaUserPlus /> REGISTER
             </button>

@@ -73,7 +73,7 @@ export default function LeaderboardPage() {
         fadeIn ? "opacity-100" : "opacity-0"
       }`}
       style={{
-        background: "linear-gradient(135deg, #667eea 0%, #764ba2 25%, #f093fb 50%, #4facfe 75%, #00f2fe 100%)",
+        background: "linear-gradient(135deg, #ffb347 0%, #ffcc33 50%, #ffd700 100%)",
         backgroundSize: "400% 400%",
         animation: "gradient 15s ease infinite",
         fontFamily: "'Poppins', sans-serif",
@@ -108,7 +108,7 @@ export default function LeaderboardPage() {
       {/* Back button */}
       <button
         onClick={handleBack}
-        className="absolute top-6 left-8 z-10 text-white text-sm md:text-base flex items-center gap-2 bg-white/20 backdrop-blur-md px-5 py-2.5 rounded-full shadow-lg hover:bg-white/30 hover:scale-105 transition-all duration-200 border border-white/30"
+        className="absolute top-6 left-8 z-10 text-orange-900 text-sm md:text-base flex items-center gap-2 bg-white/90 backdrop-blur-md px-5 py-2.5 rounded-full shadow-lg hover:bg-white hover:scale-105 transition-all duration-200 border-2 border-orange-800/30"
       >
         <FaArrowLeft /> Back to Game
       </button>
@@ -117,26 +117,26 @@ export default function LeaderboardPage() {
       <div className="w-full max-w-5xl px-4 py-8">
         {/* Animated Title */}
         <div className="text-center mb-8">
-          <h1 className="text-6xl md:text-7xl font-extrabold text-white drop-shadow-2xl mb-4 flex items-center justify-center gap-4">
-            <FaTrophy className="text-yellow-300 animate-pulse" />
-            <span className="bg-clip-text text-transparent bg-gradient-to-r from-yellow-200 via-white to-yellow-200 animate-pulse">
+          <h1 className="text-6xl md:text-7xl font-extrabold text-orange-900 drop-shadow-2xl mb-4 flex items-center justify-center gap-4">
+            <FaTrophy className="text-orange-800 animate-pulse" />
+            <span className="bg-clip-text text-transparent bg-gradient-to-r from-orange-900 via-orange-800 to-orange-900 animate-pulse">
               Leaderboard
             </span>
-            <FaTrophy className="text-yellow-300 animate-pulse" />
+            <FaTrophy className="text-orange-800 animate-pulse" />
           </h1>
-          <p className="text-xl text-white/90 mb-2 font-semibold">
+          <p className="text-xl text-orange-900 mb-2 font-semibold drop-shadow-lg">
             Top 50 Players
           </p>
-          <div className="flex items-center justify-center gap-2 text-yellow-200">
+          <div className="flex items-center justify-center gap-2 text-orange-800">
             <FaStar className="animate-spin" style={{ animationDuration: "3s" }} />
-            <span className="text-sm">Compete for the top spot!</span>
+            <span className="text-sm font-medium">Compete for the top spot!</span>
             <FaStar className="animate-spin" style={{ animationDuration: "3s" }} />
           </div>
         </div>
 
         {loading && (
-          <div className="text-center text-white text-2xl py-16">
-            <div className="inline-block animate-spin rounded-full h-12 w-12 border-t-2 border-b-2 border-white mb-4"></div>
+          <div className="text-center text-orange-900 text-2xl py-16">
+            <div className="inline-block animate-spin rounded-full h-12 w-12 border-t-2 border-b-2 border-orange-800 mb-4"></div>
             <p>Loading leaderboard...</p>
           </div>
         )}
@@ -208,8 +208,8 @@ export default function LeaderboardPage() {
 
             {/* Rest of Leaderboard */}
             <div className="bg-white/95 backdrop-blur-md rounded-3xl shadow-2xl overflow-hidden border-4 border-white/50">
-              {/* Header */}
-              <div className="bg-gradient-to-r from-purple-600 via-pink-600 to-orange-500 px-6 py-5 text-white font-bold text-lg shadow-lg">
+            {/* Header */}
+            <div className="bg-gradient-to-r from-orange-600 via-yellow-500 to-orange-500 px-6 py-5 text-white font-bold text-lg shadow-lg">
                 <div className="grid grid-cols-12 gap-4">
                   <div className="col-span-1 text-center">Rank</div>
                   <div className="col-span-7 flex items-center gap-2">
@@ -261,7 +261,7 @@ export default function LeaderboardPage() {
                           {player.username}
                         </div>
                         <div className="col-span-4 text-right">
-                          <span className="text-gray-800 font-bold text-xl bg-gradient-to-r from-purple-600 to-pink-600 bg-clip-text text-transparent">
+                          <span className="text-gray-800 font-bold text-xl bg-gradient-to-r from-orange-600 to-yellow-500 bg-clip-text text-transparent">
                             {player.score.toLocaleString()}
                           </span>
                         </div>
@@ -302,11 +302,11 @@ export default function LeaderboardPage() {
           border-radius: 10px;
         }
         .custom-scrollbar::-webkit-scrollbar-thumb {
-          background: linear-gradient(135deg, #667eea, #764ba2);
+          background: linear-gradient(135deg, #ffb347, #ffcc33);
           border-radius: 10px;
         }
         .custom-scrollbar::-webkit-scrollbar-thumb:hover {
-          background: linear-gradient(135deg, #764ba2, #667eea);
+          background: linear-gradient(135deg, #ffcc33, #ffb347);
         }
       `}</style>
     </main>

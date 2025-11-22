@@ -150,41 +150,32 @@ export default function GamePage() {
       <main
         className="flex flex-col items-center justify-center min-h-screen text-white font-poppins"
         style={{
-          background: "linear-gradient(135deg, #667eea 0%, #764ba2 25%, #f093fb 50%, #4facfe 75%, #00f2fe 100%)",
-          backgroundSize: "400% 400%",
-          animation: "gradient 15s ease infinite",
+          background: "#ffcc33",
         }}
       >
-        <style jsx>{`
-          @keyframes gradient {
-            0% { background-position: 0% 50%; }
-            50% { background-position: 100% 50%; }
-            100% { background-position: 0% 50%; }
-          }
-        `}</style>
         
         <div className="bg-white/95 backdrop-blur-md rounded-3xl p-12 shadow-2xl border-4 border-white/50 max-w-lg w-full mx-4 text-center">
           <div className="text-6xl mb-6 animate-bounce">⏰</div>
-          <h1 className="text-5xl font-extrabold mb-6 bg-gradient-to-r from-purple-600 to-pink-600 bg-clip-text text-transparent">
+          <h1 className="text-5xl font-extrabold mb-6 bg-gradient-to-r from-orange-600 to-yellow-500 bg-clip-text text-transparent">
             Time's Up!
           </h1>
           <div className="mb-6">
             <p className="text-3xl font-bold text-gray-800 mb-2">Your Score</p>
-            <p className="text-5xl font-extrabold bg-gradient-to-r from-purple-600 to-pink-600 bg-clip-text text-transparent">
+            <p className="text-5xl font-extrabold bg-gradient-to-r from-orange-600 to-yellow-500 bg-clip-text text-transparent">
               {score}
             </p>
           </div>
           
           {isSavingScore ? (
             <div className="mb-6">
-              <div className="inline-block animate-spin rounded-full h-8 w-8 border-t-2 border-b-2 border-purple-600 mb-2"></div>
+              <div className="inline-block animate-spin rounded-full h-8 w-8 border-t-2 border-b-2 border-orange-600 mb-2"></div>
               <p className="text-lg text-gray-600 font-semibold">Saving your score...</p>
             </div>
           ) : userRank !== null ? (
             <div className="mb-6 p-4 bg-gradient-to-r from-yellow-100 to-orange-100 rounded-xl border-2 border-yellow-400">
               <FaTrophy className="text-yellow-600 text-3xl mx-auto mb-2" />
               <p className="text-2xl font-bold text-gray-800">
-                Your Rank: <span className="text-purple-600">#{userRank}</span>
+                Your Rank: <span className="text-orange-600">#{userRank}</span>
               </p>
             </div>
           ) : null}
@@ -192,13 +183,13 @@ export default function GamePage() {
           <div className="flex gap-4 justify-center mt-6">
             <button
               onClick={handleRestart}
-              className="px-6 py-3 bg-white text-purple-600 font-bold rounded-full hover:bg-gray-100 hover:scale-105 transition-all shadow-lg border-2 border-purple-300 flex items-center gap-2"
+              className="px-6 py-3 bg-white text-orange-600 font-bold rounded-full hover:bg-gray-100 hover:scale-105 transition-all shadow-lg border-2 border-orange-300 flex items-center gap-2"
             >
               <FaRedo /> Play Again
             </button>
             <button
               onClick={() => router.push("/leaderboard")}
-              className="px-6 py-3 bg-gradient-to-r from-purple-600 to-pink-600 text-white font-bold rounded-full hover:scale-105 transition-all shadow-lg flex items-center gap-2"
+              className="px-6 py-3 bg-gradient-to-r from-orange-600 to-yellow-500 text-white font-bold rounded-full hover:scale-105 transition-all shadow-lg flex items-center gap-2"
             >
               <FaTrophy /> View Leaderboard
             </button>
@@ -212,17 +203,10 @@ export default function GamePage() {
     <main
       className="flex flex-col items-center justify-center min-h-screen text-white font-poppins px-4"
       style={{
-        background: "linear-gradient(135deg, #667eea 0%, #764ba2 25%, #f093fb 50%, #4facfe 75%, #00f2fe 100%)",
-        backgroundSize: "400% 400%",
-        animation: "gradient 15s ease infinite",
+        background: "#ffcc33",
       }}
     >
       <style jsx>{`
-        @keyframes gradient {
-          0% { background-position: 0% 50%; }
-          50% { background-position: 100% 50%; }
-          100% { background-position: 0% 50%; }
-        }
         @keyframes pulse-glow {
           0%, 100% { box-shadow: 0 0 20px rgba(255, 255, 255, 0.5); }
           50% { box-shadow: 0 0 40px rgba(255, 255, 255, 0.8); }
@@ -234,14 +218,14 @@ export default function GamePage() {
         <div className="bg-white/95 backdrop-blur-md rounded-2xl px-8 py-4 shadow-2xl border-4 border-white/50 flex gap-8 items-center">
           <div className="text-center">
             <div className="text-sm text-gray-600 font-semibold mb-1">Level</div>
-            <div className="text-2xl font-extrabold bg-gradient-to-r from-purple-600 to-pink-600 bg-clip-text text-transparent">
+              <div className="text-2xl font-extrabold bg-gradient-to-r from-orange-600 to-yellow-500 bg-clip-text text-transparent">
               {level - 1}
             </div>
           </div>
           <div className="w-px h-12 bg-gray-300"></div>
           <div className="text-center">
             <div className="text-sm text-gray-600 font-semibold mb-1">Score</div>
-            <div className="text-2xl font-extrabold bg-gradient-to-r from-purple-600 to-pink-600 bg-clip-text text-transparent">
+            <div className="text-2xl font-extrabold bg-gradient-to-r from-orange-600 to-yellow-500 bg-clip-text text-transparent">
               {score}
             </div>
           </div>
@@ -269,8 +253,8 @@ export default function GamePage() {
                   <div
                     className={`w-20 h-20 rounded-2xl flex items-center justify-center text-4xl font-bold transition-all shadow-lg ${
                       selectedOps[i]
-                        ? "bg-gradient-to-r from-purple-600 to-pink-600 text-white"
-                        : "border-4 border-dashed border-purple-400 bg-purple-50 hover:bg-purple-100 text-gray-400"
+                        ? "bg-gradient-to-r from-orange-600 to-yellow-500 text-white"
+                        : "border-4 border-dashed border-orange-400 bg-orange-50 hover:bg-orange-100 text-gray-400"
                     }`}
                     onDrop={handleDrop(i)}
                     onDragOver={handleDragOver}
@@ -282,7 +266,7 @@ export default function GamePage() {
               </div>
             ))}
             <span className="text-gray-800 mx-2">=</span>
-            <span className="text-purple-600">{problem.result}</span>
+            <span className="text-orange-600">{problem.result}</span>
           </div>
         </div>
       </div>
@@ -294,7 +278,7 @@ export default function GamePage() {
             key={op}
             draggable
             onDragStart={(e) => handleDragStart(e, op)}
-            className="bg-gradient-to-r from-purple-600 to-pink-600 px-8 py-4 text-4xl font-bold rounded-2xl cursor-move hover:scale-110 hover:shadow-2xl active:scale-95 transition-all shadow-lg"
+            className="bg-gradient-to-r from-orange-600 to-yellow-500 px-8 py-4 text-4xl font-bold rounded-2xl cursor-move hover:scale-110 hover:shadow-2xl active:scale-95 transition-all shadow-lg"
           >
             {op}
           </div>
