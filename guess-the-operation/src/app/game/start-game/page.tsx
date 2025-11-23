@@ -30,10 +30,10 @@ function generateProblem(numCount: number) {
 export default function GamePage() {
   const router = useRouter();
   const [timeLeft, setTimeLeft] = useState(180); // 3 minutes
-  const [level, setLevel] = useState(2); // starts with 2 numbers (1 operation)
-  const [problem, setProblem] = useState(() => generateProblem(2));
+  const [level, setLevel] = useState(1);
+  const [problem, setProblem] = useState(() => generateLevel(1));
   const [selectedOps, setSelectedOps] = useState<string[]>(
-    Array(problem.nums.length - 1).fill("")
+    Array(problem.vars.length - 1).fill("")
   );
   const [message, setMessage] = useState("");
   const [score, setScore] = useState(0);
@@ -67,12 +67,17 @@ export default function GamePage() {
   const handleDragOver = (e: { preventDefault: () => any; }) => e.preventDefault();
 
   const handleSubmit = () => {
-    if (selectedOps.length !== problem.nums.length - 1 || selectedOps.includes("")) {
+    if (selectedOps.length !== problem.vars.length - 1 || selectedOps.includes("")) {
         setMessage("Please fill in all operations ❗");
         return;
       }
 
-    const expr = problem.nums.map((n, i) => (i < selectedOps.length ? n + selectedOps[i] : n)).join("");
+    let expr = problem.vars.map((n, i) => (i < selectedOps.length ? n + selectedOps[i] : n)).join("");
+
+    expr = expr
+      .replace(/×|x/g, "*")
+      .replace(/÷/g, "/");
+
     let userResult;
     try {
       userResult = eval(expr);
@@ -81,24 +86,30 @@ export default function GamePage() {
       return;
     }
 
-    if (userResult === problem.result) {
-      setMessage("✅ Correct!");
-      setScore((s) => s + 1);
+    if (userResult === problem.target) {
+      const timeTaken = lastTimeLeft - timeLeft;
+
+      const gained = calculateScoreGain(problem.difficultyScore, timeTaken);
+
+      setMessage(`✅ Correct! +${gained} pts`);
+      setScore(s => s + gained);
+
       setTimeout(() => {
         const nextLevel = level + 1;
+        const nextProblem = generateLevel(nextLevel);
+
         setLevel(nextLevel);
-        setProblem(generateProblem(nextLevel));
+        setProblem(nextProblem);
         setSelectedOps([]);
+        setLastTimeLeft(timeLeft);
         setMessage("");
       }, 1000);
-    } else {
-      setMessage("❌ Incorrect");
     }
   };
 
   const handleRestart = () => {
     setLevel(2);
-    setProblem(generateProblem(2));
+    setProblem(generateLevel(2));
     setSelectedOps([]);
     setScore(0);
     setMessage("");
