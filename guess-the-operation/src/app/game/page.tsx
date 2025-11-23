@@ -1,6 +1,7 @@
 "use client";
 import { useRouter } from "next/navigation";
 import { useEffect, useState } from "react";
+import { FaTrophy, FaSignOutAlt, FaPlay, FaStar, FaCrown } from "react-icons/fa";
 
 export default function GamePage() {
   const router = useRouter();
@@ -33,37 +34,75 @@ export default function GamePage() {
         fadeIn ? "opacity-100" : "opacity-0"
       }`}
       style={{
-        background: "linear-gradient(135deg, #ffb347, #ffcc33)",
+        background: "linear-gradient(135deg, #ffb347 0%, #ffcc33 50%, #ffd700 100%)",
+        backgroundSize: "400% 400%",
+        animation: "gradient 15s ease infinite",
         fontFamily: "'Poppins', sans-serif",
       }}
     >
-      {/* 🔸 Top-right user info */}
+      <style jsx>{`
+        @keyframes gradient {
+          0% { background-position: 0% 50%; }
+          50% { background-position: 100% 50%; }
+          100% { background-position: 0% 50%; }
+        }
+        @keyframes float {
+          0%, 100% { transform: translateY(0px); }
+          50% { transform: translateY(-20px); }
+        }
+        .float {
+          animation: float 3s ease-in-out infinite;
+        }
+      `}</style>
+
+      {/* Top-right user info */}
       {user && (
-        <div className="absolute top-6 right-8 text-white text-sm md:text-base flex items-center gap-3 bg-white/20 backdrop-blur-md px-4 py-2 rounded-full shadow">
+        <div className="absolute top-6 right-8 z-10 text-orange-900 text-sm md:text-base flex items-center gap-3 bg-white/90 backdrop-blur-md px-5 py-2.5 rounded-full shadow-lg border-2 border-orange-800/30 hover:bg-white transition-all">
           <span className="font-semibold">👋 {user}</span>
           <button
             onClick={handleLogout}
-            className="text-white/90 hover:text-white font-medium"
+            className="text-orange-800 hover:text-orange-900 font-medium flex items-center gap-1 hover:scale-105 transition-transform"
           >
-            Logout
+            <FaSignOutAlt /> Logout
           </button>
         </div>
       )}
 
-      {/* 🔸 Center content */}
-      <div className="text-center">
-        <h1 className="text-7xl font-extrabold text-white drop-shadow-md mb-4">
-          Welcome To Guess The Operations!
-        </h1>
-        <p className="text-lg text-white/90 mb-10">
-          Click the <span className="font-semibold">“Start”</span> button to begin your math adventure!
-        </p>
-        <button
-          onClick={handleStart}
-          className="px-10 py-4 text-lg font-bold text-white bg-orange-600 hover:bg-orange-700 active:bg-orange-800 rounded-full shadow-lg transform hover:scale-105 transition-transform duration-200"
-        >
-          START
-        </button>
+      {/* Center content */}
+      <div className="text-center px-4">
+        <div className="mb-8">
+          <h1 className="text-6xl md:text-7xl font-extrabold text-orange-900 drop-shadow-2xl mb-4 flex items-center justify-center gap-4" style={{ fontFamily: "var(--font-fredoka), sans-serif" }}>
+            <FaTrophy className="text-orange-800 animate-pulse" />
+            <span className="bg-clip-text text-transparent bg-gradient-to-r from-orange-900 via-orange-800 to-orange-900">
+              Guess The Operations!
+            </span>
+            <FaCrown className="text-orange-800 animate-pulse" />
+          </h1>
+          <p className="text-xl text-orange-900 mb-2 font-semibold drop-shadow-lg">
+            Ready to test your math skills?
+          </p>
+          <div className="flex items-center justify-center gap-2 text-orange-800">
+            <FaStar className="animate-spin" style={{ animationDuration: "3s" }} />
+            <span className="text-sm font-medium">Compete for the top spot on the leaderboard!</span>
+            <FaStar className="animate-spin" style={{ animationDuration: "3s" }} />
+          </div>
+        </div>
+        
+        <div className="flex flex-col items-center gap-6">
+          <button
+            onClick={handleStart}
+            className="px-12 py-6 text-2xl font-bold text-white bg-gradient-to-r from-orange-600 to-yellow-500 rounded-full shadow-2xl transform hover:scale-110 hover:shadow-3xl transition-all duration-300 flex items-center gap-3 float"
+          >
+            <FaPlay className="text-2xl" /> START GAME
+          </button>
+          
+          <button
+            onClick={() => router.push("/leaderboard")}
+            className="px-8 py-4 text-lg font-bold text-orange-900 bg-white/90 backdrop-blur-md rounded-full shadow-lg border-2 border-orange-800/30 hover:bg-white hover:scale-105 transition-all flex items-center gap-2"
+          >
+            <FaTrophy /> View Leaderboard
+          </button>
+        </div>
       </div>
     </main>
   );
