@@ -6,25 +6,44 @@ import { FaTrophy, FaClock, FaPlay, FaRedo, FaCheckCircle, FaTimesCircle } from 
 // Helper to generate a random integer between min and max
 const randInt = (min: number, max: number) => Math.floor(Math.random() * (max - min + 1)) + min;
 
-// Try to generate a solvable expression
-function generateProblem(numCount: number) {
-  const nums = Array.from({ length: numCount }, () => randInt(1, 9));
+// Calculate score gain based on difficulty and time taken
+function calculateScoreGain(difficultyScore: number, timeTaken: number): number {
+  // Base score from difficulty, bonus for speed (faster = more points)
+  const timeBonus = Math.max(0, 10 - Math.floor(timeTaken / 2));
+  return difficultyScore + timeBonus;
+}
+
+// Generate a problem for a given level
+function generateLevel(level: number) {
+  // Level progression: 1-2: 2 vars, 3-8: 3 vars, 9+: 4 vars
+  let numCount: number;
+  if (level <= 2) {
+    numCount = 2;
+  } else if (level <= 8) {
+    numCount = 3;
+  } else {
+    numCount = 4;
+  }
+  
+  const vars = Array.from({ length: numCount }, () => randInt(1, 9));
   const ops = ["+", "-", "*", "/"];
 
   // Try random ops until one produces an integer result between 0–100
   for (let attempt = 0; attempt < 500; attempt++) {
     const chosenOps = Array.from({ length: numCount - 1 }, () => ops[randInt(0, 3)]);
-    const expr = nums.map((n, i) => (i < chosenOps.length ? n + chosenOps[i] : n)).join("");
+    const expr = vars.map((n, i) => (i < chosenOps.length ? n + chosenOps[i] : n)).join("");
     try {
       const res = eval(expr);
       if (Number.isFinite(res) && Math.round(res) === res && res >= 0 && res <= 100) {
-        return { nums, result: res };
+        // Difficulty score increases with level
+        const difficultyScore = level * 10;
+        return { vars, target: res, difficultyScore };
       }
     } catch {}
   }
 
   // fallback in rare case we didn't find a good combo
-  return { nums: [2, 3], result: 6 };
+  return { vars: [2, 3], target: 6, difficultyScore: level * 10 };
 }
 
 export default function GamePage() {
@@ -39,6 +58,7 @@ export default function GamePage() {
   const [score, setScore] = useState(0);
   const [userRank, setUserRank] = useState<number | null>(null);
   const [isSavingScore, setIsSavingScore] = useState(false);
+  const [lastTimeLeft, setLastTimeLeft] = useState(180);
   const hasSavedScore = useRef(false);
 
   // Timer
@@ -47,6 +67,11 @@ export default function GamePage() {
     const t = setInterval(() => setTimeLeft((t) => t - 1), 1000);
     return () => clearInterval(t);
   }, [timeLeft]);
+
+  // Update selectedOps when problem changes
+  useEffect(() => {
+    setSelectedOps(Array(problem.vars.length - 1).fill(""));
+  }, [problem]);
 
   const minutes = Math.floor(timeLeft / 60);
   const seconds = (timeLeft % 60).toString().padStart(2, "0");
@@ -72,7 +97,7 @@ export default function GamePage() {
         return;
       }
 
-    let expr = problem.vars.map((n, i) => (i < selectedOps.length ? n + selectedOps[i] : n)).join("");
+    let expr = problem.vars.map((n: number, i: number) => (i < selectedOps.length ? n + selectedOps[i] : n)).join("");
 
     expr = expr
       .replace(/×|x/g, "*")
@@ -94,26 +119,32 @@ export default function GamePage() {
       setMessage(`✅ Correct! +${gained} pts`);
       setScore(s => s + gained);
 
-      setTimeout(() => {
-        const nextLevel = level + 1;
-        const nextProblem = generateLevel(nextLevel);
+        setTimeout(() => {
+          const nextLevel = level + 1;
+          const nextProblem = generateLevel(nextLevel);
 
-        setLevel(nextLevel);
-        setProblem(nextProblem);
-        setSelectedOps([]);
-        setLastTimeLeft(timeLeft);
+          setLevel(nextLevel);
+          setProblem(nextProblem);
+          setSelectedOps(Array(nextProblem.vars.length - 1).fill(""));
+          setLastTimeLeft(timeLeft);
+          setMessage("");
+        }, 1000);
+    } else {
+      setMessage("❌ Incorrect");
+      setTimeout(() => {
         setMessage("");
-      }, 1000);
+      }, 2000);
     }
   };
 
   const handleRestart = () => {
-    setLevel(2);
-    setProblem(generateLevel(2));
-    setSelectedOps([]);
+    setLevel(1);
+    setProblem(generateLevel(1));
+    setSelectedOps(Array(generateLevel(1).vars.length - 1).fill(""));
     setScore(0);
     setMessage("");
     setTimeLeft(180);
+    setLastTimeLeft(180);
     setUserRank(null);
     hasSavedScore.current = false;
   };
@@ -257,10 +288,10 @@ export default function GamePage() {
       <div className="mt-32 mb-8">
         <div className="bg-white/95 backdrop-blur-md rounded-3xl p-8 shadow-2xl border-4 border-white/50">
           <div className="flex items-center justify-center gap-4 text-6xl md:text-7xl font-bold">
-            {problem.nums.map((num, i) => (
+            {problem.vars.map((num: number, i: number) => (
               <div key={i} className="flex items-center gap-4">
                 <span className="text-gray-800">{num}</span>
-                {i < problem.nums.length - 1 && (
+                {i < problem.vars.length - 1 && (
                   <div
                     className={`w-20 h-20 rounded-2xl flex items-center justify-center text-4xl font-bold transition-all shadow-lg ${
                       selectedOps[i]
@@ -277,14 +308,14 @@ export default function GamePage() {
               </div>
             ))}
             <span className="text-gray-800 mx-2">=</span>
-            <span className="text-orange-600">{problem.result}</span>
+            <span className="text-orange-600">{problem.target}</span>
           </div>
         </div>
       </div>
 
       {/* Operation choices */}
       <div className="flex gap-4 mb-8 flex-wrap justify-center">
-        {["+", "-", "*", "/"].map((op) => (
+        {["+", "-", "×", "÷"].map((op) => (
           <div
             key={op}
             draggable
