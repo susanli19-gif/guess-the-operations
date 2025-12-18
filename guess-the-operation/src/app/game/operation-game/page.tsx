@@ -255,8 +255,14 @@ export default function GamePage() {
         }
       `}</style>
 
-      {/* Stats Bar */}
-      <div className="absolute top-6 left-0 right-0 flex justify-center">
+      {/* Stats Bar and End Game */}
+      <div className="absolute top-6 left-0 right-0 flex justify-between items-start">
+        <button
+          className="ml-4 px-6 py-2 font-bold text-orange-700 bg-white/90 rounded-full border-2 border-orange-400 shadow hover:bg-orange-100 transition-all"
+          onClick={() => router.push('/game')}
+        >
+          End Game
+        </button>
         <div className="bg-white/95 backdrop-blur-md rounded-2xl px-8 py-4 shadow-2xl border-4 border-white/50 flex gap-8 items-center">
           <div className="text-center">
             <div className="text-sm text-gray-600 font-semibold mb-1">Level</div>

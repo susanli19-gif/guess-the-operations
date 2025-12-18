@@ -20,11 +20,11 @@ export default function GamePage() {
   }, [router]);
 
   const handleOperationsStart = () => {
-    router.push("/game/start-game");
+    router.push("/game/operation-game");
   };
 
   const handleNumbersStart = () => {
-    router.push("/game/start-game");
+    router.push("/game/number-game");
   };
 
   const handleLogout = () => {
